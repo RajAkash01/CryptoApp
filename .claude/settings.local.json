@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Figma__get_design_context",
+      "mcp__claude_ai_Figma__whoami",
+      "mcp__claude_ai_Figma__get_screenshot",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(npx create-expo-app:*)",
+      "Bash(npm view:*)",
+      "Bash(npx create-expo-app@latest . --template tabs --yes)",
+      "Read(//c/Users/Raj10/Desktop/**)",
+      "Bash(npx create-expo-app@latest CryptoAppTemp --template tabs --yes)",
+      "Bash(cp -r \"C:/Users/Raj10/Desktop/CryptoAppTemp/\"* \"C:/Users/Raj10/Desktop/CryptoApp/\")",
+      "Bash(cp \"C:/Users/Raj10/Desktop/CryptoAppTemp/.gitignore\" \"C:/Users/Raj10/Desktop/CryptoApp/\")",
+      "Bash(npx expo:*)",
+      "Bash(npm install:*)",
+      "Bash(rm:*)",
+      "Bash(ls:*)",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(yarn install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(yarn add:*)",
+      "Bash(yarn remove:*)"
+    ]
+  }
+}
