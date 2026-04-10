@@ -3,11 +3,15 @@ import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Card from '../ui/Card';
 import { Colors, FontSize, FontFamily, Spacing } from '../../constants/theme';
-import { investorDetailData } from '../../data/investorDetailData';
+import { InvestorDetail } from '../../data/investorDetailData';
 import { formatUSDWithDecimals } from '../../utils/formatters';
 
-export default function CommissionCard() {
-  const c = investorDetailData.commission;
+interface Props {
+  commission: InvestorDetail['commission'];
+}
+
+export default function CommissionCard({ commission }: Props) {
+  const c = commission;
 
   return (
     <Card style={{...styles.card,alignItems:'flex-start'}}>

@@ -3,7 +3,11 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontFamily, Spacing, BorderRadius } from '../../constants/theme';
-import { investorDetailData } from '../../data/investorDetailData';
+import { InvestorDetail } from '../../data/investorDetailData';
+
+interface Props {
+  data: InvestorDetail;
+}
 
 function getStatusColors(status: string) {
   if (status === 'Dormant') {
@@ -28,8 +32,7 @@ function getStatusColors(status: string) {
   };
 }
 
-export default function InvestorInfoSection() {
-  const data = investorDetailData;
+export default function InvestorInfoSection({ data }: Props) {
   const statusColors = getStatusColors(data.kycStatus);
 
   return (

@@ -1,6 +1,11 @@
 /**
  * Dummy data for the Investor Detail screen.
+ * Generates detail data from the investor list so the detail screen
+ * reflects whichever investor was tapped.
  */
+
+import { Investor, investorsListData } from './investorsData';
+import { formatUSD } from '../utils/formatters';
 
 export interface InvestmentItem {
   id: string;
@@ -10,49 +15,96 @@ export interface InvestmentItem {
   columns: { label: string; value: string; isGreen?: boolean }[];
 }
 
-export const investorDetailData = {
-  name: 'Priya Sharma',
-  joinedDate: '15 Mar 2024',
-  kycStatus: 'KYC Verified' as const,
+export interface InvestorDetail {
+  name: string;
+  joinedDate: string;
+  kycStatus: 'KYC Verified' | 'KYC Pending' | 'Dormant';
 
-  totalInvested: 10000,
-  currentValue: 11800,
-  returnAmount: 1800,
-  returnPercent: 18,
-  walletBalance: '1,250.00 USDT',
-  activeInvestments: 2,
+  totalInvested: number;
+  currentValue: number;
+  returnAmount: number;
+  returnPercent: number;
+  walletBalance: string;
+  activeInvestments: number;
 
   commission: {
-    totalEarned: 245.80,
-    oneTimeEarned: 200.00,
-    recurringMonthly: 15.27,
-    recurringAccrued: 45.80,
-    remainingTerm: '9 months',
-    projectedRecurring: 137.43,
-  },
+    totalEarned: number;
+    oneTimeEarned: number;
+    recurringMonthly: number;
+    recurringAccrued: number;
+    remainingTerm: string;
+    projectedRecurring: number;
+  };
 
-  investments: [
-    {
-      id: '1',
-      basketName: 'Basket Alpha',
-      subtitle: 'Premium Gold Investment',
-      type: 'LUMPSUM' as const,
-      columns: [
-        { label: 'INVESTED', value: '$7,000' },
-        { label: 'CURRENT', value: '$8,260', isGreen: true },
-        { label: 'MATURITY', value: '9 mo' },
-      ],
+  investments: InvestmentItem[];
+}
+
+function buildDetail(investor: Investor): InvestorDetail {
+  const returnAmount = investor.currentAmount - investor.investedAmount;
+  const totalEarned = +(investor.investedAmount * 0.0246).toFixed(2);
+  const oneTimeEarned = +(totalEarned * 0.8).toFixed(2);
+  const recurringAccrued = +(totalEarned - oneTimeEarned).toFixed(2);
+  const recurringMonthly = +(recurringAccrued / 3).toFixed(2);
+  const lumpsum = Math.round(investor.investedAmount * 0.7);
+  const sipMonthly = Math.round(investor.investedAmount * 0.05);
+
+  const kycStatus: InvestorDetail['kycStatus'] =
+    investor.status === 'KYC Pending'
+      ? 'KYC Pending'
+      : investor.status === 'Dormant'
+        ? 'Dormant'
+        : 'KYC Verified';
+
+  return {
+    name: investor.name,
+    joinedDate: investor.joinedDate,
+    kycStatus,
+
+    totalInvested: investor.investedAmount,
+    currentValue: investor.currentAmount,
+    returnAmount,
+    returnPercent: investor.returnPercent,
+    walletBalance: `${(investor.currentAmount * 0.106).toFixed(2)} USDT`,
+    activeInvestments: investor.status === 'Active' ? 2 : investor.status === 'Dormant' ? 0 : 1,
+
+    commission: {
+      totalEarned,
+      oneTimeEarned,
+      recurringMonthly,
+      recurringAccrued,
+      remainingTerm: '9 months',
+      projectedRecurring: +(recurringMonthly * 9).toFixed(2),
     },
-    {
-      id: '2',
-      basketName: 'Basket Alpha',
-      subtitle: 'Systematic Investment Plan',
-      type: 'SIP' as const,
-      columns: [
-        { label: 'MONTHLY', value: '$500' },
-        { label: 'TOTAL IN', value: '$500' },
-        { label: 'MATURITY', value: '11 mo' },
-      ],
-    },
-  ] as InvestmentItem[],
-};
+
+    investments: [
+      {
+        id: '1',
+        basketName: 'Basket Alpha',
+        subtitle: 'Premium Gold Investment',
+        type: 'LUMPSUM',
+        columns: [
+          { label: 'INVESTED', value: formatUSD(lumpsum) },
+          { label: 'CURRENT', value: formatUSD(Math.round(lumpsum * (1 + investor.returnPercent / 100))), isGreen: true },
+          { label: 'MATURITY', value: '9 mo' },
+        ],
+      },
+      {
+        id: '2',
+        basketName: 'Basket Alpha',
+        subtitle: 'Systematic Investment Plan',
+        type: 'SIP',
+        columns: [
+          { label: 'MONTHLY', value: formatUSD(sipMonthly) },
+          { label: 'TOTAL IN', value: formatUSD(sipMonthly) },
+          { label: 'MATURITY', value: '11 mo' },
+        ],
+      },
+    ],
+  };
+}
+
+export function getInvestorDetail(id: string): InvestorDetail | undefined {
+  const investor = investorsListData.find((i) => i.id === id);
+  if (!investor) return undefined;
+  return buildDetail(investor);
+}

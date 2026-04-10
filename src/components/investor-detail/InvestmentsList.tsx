@@ -3,7 +3,11 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Card from '../ui/Card';
 import { Colors, FontSize, FontFamily, Spacing, BorderRadius } from '../../constants/theme';
-import { investorDetailData, InvestmentItem } from '../../data/investorDetailData';
+import { InvestmentItem } from '../../data/investorDetailData';
+
+interface Props {
+  investments: InvestmentItem[];
+}
 
 function InvestmentCard({ item }: { item: InvestmentItem }) {
   return (
@@ -39,8 +43,7 @@ function InvestmentCard({ item }: { item: InvestmentItem }) {
   );
 }
 
-export default function InvestmentsList() {
-  const investments = investorDetailData.investments;
+export default function InvestmentsList({ investments }: Props) {
 
   return (
     <View style={styles.container}>

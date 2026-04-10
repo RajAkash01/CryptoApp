@@ -21,7 +21,8 @@
       "Bash(yarn install:*)",
       "Bash(npx tsc:*)",
       "Bash(yarn add:*)",
-      "Bash(yarn remove:*)"
+      "Bash(yarn remove:*)",
+      "Bash(xargs grep:*)"
     ]
   }
 }

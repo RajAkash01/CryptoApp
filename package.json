@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "prebuild": "npx expo prebuild --clean",
     "android:connect": "adb reverse tcp:3000 tcp:3000",
     "android:build": "yarn android:buildapk --stacktrace",

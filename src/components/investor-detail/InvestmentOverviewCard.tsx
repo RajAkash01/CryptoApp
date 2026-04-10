@@ -3,11 +3,14 @@ import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Card from '../ui/Card';
 import { Colors, FontSize, FontFamily, Spacing } from '../../constants/theme';
-import { investorDetailData } from '../../data/investorDetailData';
+import { InvestorDetail } from '../../data/investorDetailData';
 import { formatUSD } from '../../utils/formatters';
 
-export default function InvestmentOverviewCard() {
-  const data = investorDetailData;
+interface Props {
+  data: InvestorDetail;
+}
+
+export default function InvestmentOverviewCard({ data }: Props) {
 
   return (
     <Card style={styles.card}>

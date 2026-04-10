@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontFamily, BorderRadius, Spacing } from '../constants/theme';
 
@@ -42,6 +43,8 @@ function TabItem({ focused, color, activeIcon, inactiveIcon, label }: TabIconPro
 }
 
 export default function BottomTabNavigator() {
+  const insets = useSafeAreaInsets();
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -53,8 +56,8 @@ export default function BottomTabNavigator() {
           backgroundColor: Colors.tabBarBg,
           borderTopColor: Colors.tabBarBorder,
           borderTopWidth: 1,
-          height: 88,
-          paddingBottom: 20,
+          height: 64 + insets.bottom,
+          paddingBottom: insets.bottom,
           paddingTop: 12,
           paddingHorizontal: 8,
           elevation: 0,
@@ -131,7 +134,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf:'center',
-    marginTop:25,
     borderRadius: BorderRadius.md,
     gap: 4,
     minWidth: 75,

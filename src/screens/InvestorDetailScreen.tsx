@@ -1,17 +1,45 @@
 import React from 'react';
 import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, FontSize, FontFamily, Spacing } from '../constants/theme';
+import { getInvestorDetail } from '../data/investorDetailData';
 import InvestorInfoSection from '../components/investor-detail/InvestorInfoSection';
 import InvestmentOverviewCard from '../components/investor-detail/InvestmentOverviewCard';
 import CommissionCard from '../components/investor-detail/CommissionCard';
 import InvestmentsList from '../components/investor-detail/InvestmentsList';
 
+type InvestorDetailRouteParams = {
+  InvestorDetail: { id: string };
+};
+
 export default function InvestorDetailScreen() {
   const navigation = useNavigation();
+  const route = useRoute<RouteProp<InvestorDetailRouteParams, 'InvestorDetail'>>();
+  const data = getInvestorDetail(route.params.id);
+
+  if (!data) {
+    return (
+      <SafeAreaView style={styles.safe}>
+        <View style={styles.header}>
+          <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.goBack()}>
+            <LinearGradient
+              colors={['rgba(254, 190, 47, 0.20)', 'rgba(254, 190, 47, 0.05)']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.backButtonInner}
+            >
+              <Ionicons name="chevron-back" size={18} color={Colors.gold} />
+            </LinearGradient>
+          </TouchableOpacity>
+          <Text style={styles.headerTitle}>Investor Not Found</Text>
+          <View style={styles.headerSpacer} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -39,10 +67,10 @@ export default function InvestorDetailScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <InvestorInfoSection />
-        <InvestmentOverviewCard />
-        <CommissionCard />
-        <InvestmentsList />
+        <InvestorInfoSection data={data} />
+        <InvestmentOverviewCard data={data} />
+        <CommissionCard commission={data.commission} />
+        <InvestmentsList investments={data.investments} />
       </ScrollView>
     </SafeAreaView>
   );
